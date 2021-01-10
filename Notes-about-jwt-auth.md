@@ -53,6 +53,9 @@ Handles general aspects of claims. Can be obtained by `app('tymon.jwt.claim.fact
 ```
 
 `app('tymon.jwt.claim.factory')->extend($name, $classPath)` can be used to replace or add custom claims. However, there is no method to remove claims.
+More over, overwriting the above built-in claims must be done inside application service provider, by overloading the `registerClaimFactory()` method.
+Inside the overload, `parent::registerClaimFactory()` cannot be used, since some resolutions isn't ready yet. Content of the original
+`registerClaimFactory()` method must be copied over, then making changes inside the callback function.
 
 ### `iss` claim
 
