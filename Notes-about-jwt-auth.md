@@ -54,7 +54,7 @@ Handles general aspects of claims. Can be obtained by `app('tymon.jwt.claim.fact
 
 `app('tymon.jwt.claim.factory')->extend($name, $classPath)` can be used to replace or add custom claims. However, there is no method to remove claims.
 More over, overwriting the above built-in claims must be done inside application service provider, by overloading the `registerClaimFactory()` method.
-Inside the overload, `parent::registerClaimFactory()` cannot be used, since some resolutions isn't ready yet. Content of the original
+Inside the overload, `parent::registerClaimFactory()` cannot be used, since some resolutions weren't ready yet. Content of the original
 `registerClaimFactory()` method must be copied over, then making changes inside the callback function.
 Check out [this line](https://github.com/eidng8/lumen-auth-app/blob/09d648bc42d292fb534de3e210228323b694b9c6/app/Providers/AppServiceProvider.php#L49) here.
 
